@@ -100,7 +100,7 @@ Covers the analysis functions (similarity score, per-joint deviation shape, advi
 Run `python3 preprocess.py` from this directory and refresh.
 
 **Video player shows a black frame on Chrome / Firefox**
-The overlay MP4 wasn't encoded as H.264. Re-run `python3 preprocess.py`, which uses `avc1` explicitly. If `cv2.VideoWriter_fourcc(*"avc1")` fails to open a writer, your OpenCV build doesn't include FFmpeg H.264 -- install `opencv-python` (not `opencv-python-headless`).
+The overlay MP4 wasn't encoded as H.264. Re-run `python3 preprocess.py`, which uses `avc1` explicitly. If `cv2.VideoWriter_fourcc(*"avc1")` fails to open a writer, your OpenCV build doesn't include FFmpeg H.264 -- install `opencv-contrib-python` (not a `-headless` build).
 
 **Trajectory plot is blank**
 Matplotlib-based; should always render. If it doesn't, check the Streamlit server log for a Python traceback.

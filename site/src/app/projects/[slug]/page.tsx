@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PROJECTS, findProject, pagedEntries } from "@/content";
+import { PROJECTS, findProject, hrefFor, pagedEntries } from "@/content";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -19,14 +20,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = findProject(slug);
   if (!entry) return {};
-  return {
+  return pageMetadata({
     title: entry.org,
     description: entry.summary,
-    openGraph: {
-      title: `${entry.org} -- Sameer Chaturvedi`,
-      description: entry.summary,
-    },
-  };
+    path: hrefFor(entry),
+  });
 }
 
 export default async function ProjectEntryPage({

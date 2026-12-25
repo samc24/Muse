@@ -1,17 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectCard } from "@/components/ProjectCard";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Muse",
   description:
     "Muse: computer vision for basketball. Follow Through grades shot form against NBA pros. EyeBall tracks the ball, finds passes and possessions, and pans a synthetic broadcast camera.",
-  openGraph: {
-    title: "Muse -- computer vision for basketball",
-    description:
-      "Pose analysis. Ball tracking. Broadcast automation. Built by Sameer Chaturvedi.",
-  },
-};
+  path: "/muse",
+  shareTitle: "Muse -- computer vision for basketball",
+  shareDescription:
+    "Pose analysis. Ball tracking. Broadcast automation. Built by Sameer Chaturvedi.",
+});
 
 export default function MusePage() {
   return (

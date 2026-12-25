@@ -1,15 +1,19 @@
-# Muse -- top-level Python dependencies (Python 3.12)
+# Muse -- top-level Python dependencies (Python 3.10 - 3.12)
 # Portable pinned set. Regenerated 2026-04-21 from the prior conda-frozen file,
 # with absolute wheel paths removed and mediapipe added (missing from the freeze).
+#
+# mediapipe is held at 0.10.21: later releases drop the mp.solutions API that
+# SkeletonMaker uses. It needs numpy<2 and pulls in opencv-contrib-python, so pin
+# that build and leave opencv-python out (both install the same cv2 package).
 #
 # Note: EyeBall/yolo_detection.py depends on a local PyTorch-YOLOv3 checkout
 # (torch, torchvision, Pillow, matplotlib). Install that separately -- see
 # EyeBall/yolo_detection.md.
 
 imutils==0.5.4
-mediapipe~=0.10
-numpy==2.2.2
-opencv-python==4.10.0
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.10.0.84
 pandas==2.2.3
 scipy==1.15.1
 shapely~=2.0

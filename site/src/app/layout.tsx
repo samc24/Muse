@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +16,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://sameerc.com";
-const SITE_NAME = "Sameer Chaturvedi";
 const SITE_DESC =
   "ML + software engineer. Recommendation ML at Amazon Prime Video, scientific software at MIT PSFC, and Muse: computer vision for basketball coaching, scouting, and training.";
 

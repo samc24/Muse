@@ -64,6 +64,7 @@ export default function Home() {
                     alt="Sameer Chaturvedi"
                     width={1400}
                     height={1000}
+                    sizes="(min-width: 1024px) 427px, (min-width: 496px) 448px, calc(100vw - 48px)"
                     className="w-full h-auto"
                     priority
                   />

@@ -1,10 +1,12 @@
-# Demo-specific dependencies. Install into the same env that runs Muse (Python 3.12).
+# Demo-specific dependencies. Install into the same env that runs Muse (Python 3.10 - 3.12).
 #
 #   pip install -r requirements.txt
 #
 # Depends on Muse's top-level requirements.txt already being installed
 # (opencv, mediapipe, numpy, scipy, pandas).
 
+# mediapipe 0.10.21 needs protobuf<5; without this, streamlit upgrades it.
+protobuf>=4.25.3,<5
 streamlit~=1.47
 matplotlib~=3.9
 pytest~=8.0

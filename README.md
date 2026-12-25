@@ -30,7 +30,7 @@ The subsystems run independently today. Unifying their IO -- a shared typed traj
 
 ## Requirements
 
-- Python 3.12
+- Python 3.10 - 3.12
 - OpenCV 4.10, MediaPipe, NumPy, SciPy, Pandas, Shapely, imutils
 
 `requirements.txt` at the repo root lists the top-level dependencies. The EyeBall YOLO path additionally requires a local [PyTorch-YOLOv3](https://github.com/eriklindernoren/PyTorch-YOLOv3) checkout -- see [`EyeBall/yolo_detection.md`](EyeBall/yolo_detection.md).
