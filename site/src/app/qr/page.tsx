@@ -1,8 +1,12 @@
 import Image from "next/image";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = {
-  title: "QR codes",
-  description: "Scannable links to sameerc.com for cards, posters, and slides.",
+  ...pageMetadata({
+    title: "QR codes",
+    description: "Scannable links to sameerc.com for cards, posters, and slides.",
+    path: "/qr",
+  }),
   robots: { index: false, follow: false },
 };
 

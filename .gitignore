@@ -40,8 +40,11 @@ logs/
 !site/public/**
 !site/src/**
 
-# Claude Code hygiene setup -- kept local, not committed
+# Claude Code / Codex setup -- kept local, not committed
 /.claude/
 /CLAUDE.md
+/AGENTS.md
+/.agents
+/agent-memory
 /WORK_NOTES.md
 /CODEBASE_GUIDE.md

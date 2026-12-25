@@ -1,16 +1,16 @@
 import Image from "next/image";
 import { VideoClip } from "@/components/VideoClip";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "EyeBall",
   description:
     "Follow the ball across game film. Kalman-filtered trajectories, pass detection, and a virtual-panning broadcast camera for amateur footage.",
-  openGraph: {
-    title: "EyeBall -- ball tracking and virtual broadcast for basketball",
-    description:
-      "Trajectory, passes, and downstream broadcast from the ball signal alone. Classical CV + Kalman now; YOLO next.",
-  },
-};
+  path: "/eyeball",
+  shareTitle: "EyeBall -- ball tracking and virtual broadcast for basketball",
+  shareDescription:
+    "Trajectory, passes, and downstream broadcast from the ball signal alone. Classical CV + Kalman now; YOLO next.",
+});
 
 export default function EyeBallPage() {
   return (

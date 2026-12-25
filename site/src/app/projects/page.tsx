@@ -1,10 +1,12 @@
 import { PROJECTS } from "@/content";
 import { EntryCard } from "@/components/EntryCard";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description: "Ongoing side projects by Sameer Chaturvedi: Muse, computer vision for basketball, and Exploding Catan, a browser board game with bots and online play.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsIndexPage() {
   return (

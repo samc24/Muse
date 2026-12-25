@@ -1,11 +1,13 @@
 import { WORK } from "@/content";
 import { EntryCard } from "@/components/EntryCard";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description:
     "Where Sameer Chaturvedi has worked: Amazon Prime Video, MIT PSFC, Cerebro Sports, Microsoft, AI.Reverie, Red Hat.",
-};
+  path: "/work",
+});
 
 export default function WorkIndexPage() {
   return (

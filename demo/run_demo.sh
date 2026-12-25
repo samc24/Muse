@@ -58,8 +58,21 @@ echo "Starting Muse video server on :$VIDEO_PORT..."
 "$PY" serve_videos.py --host 0.0.0.0 --port "$VIDEO_PORT" &
 VIDEO_PID=$!
 
-trap 'kill $VIDEO_PID 2>/dev/null || true' EXIT
+APP_PID=
+cleanup() {
+  kill $VIDEO_PID $APP_PID 2>/dev/null || true
+  wait
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+# Pass a hangup on as HUP: Streamlit's TERM handler prints first, which fails
+# once the terminal is gone and leaves it running.
+trap 'kill -HUP $VIDEO_PID $APP_PID 2>/dev/null || true; exit 129' HUP
 sleep 1
 
 echo "Starting Muse Streamlit on :$APP_PORT..."
-exec "$STREAMLIT" run app.py --server.address 0.0.0.0 --server.port "$APP_PORT"
+# Not exec: this shell has to outlive Streamlit to stop the video server.
+"$STREAMLIT" run app.py --server.address 0.0.0.0 --server.port "$APP_PORT" <&0 &
+APP_PID=$!
+wait "$APP_PID"

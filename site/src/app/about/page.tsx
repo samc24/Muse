@@ -1,16 +1,15 @@
 import Image from "next/image";
 import { Timeline } from "@/components/Timeline";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
     "ML Engineer II at Amazon Prime Video and Lead Software Engineer at MIT PSFC (DisruptionPy). Prior: Cerebro Sports, Microsoft M365 Security, AI.Reverie, Red Hat OpenShift. BU: MS AI + Deep Learning, BS CS + Astrophysics.",
-  openGraph: {
-    title: "About -- Sameer Chaturvedi",
-    description:
-      "ML + software engineer at Amazon and MIT. Building AI for basketball to bridge the gap between the eye-test and counting stats.",
-  },
-};
+  path: "/about",
+  shareDescription:
+    "ML + software engineer at Amazon and MIT. Building AI for basketball to bridge the gap between the eye-test and counting stats.",
+});
 
 export default function AboutPage() {
   return (
@@ -76,6 +75,7 @@ export default function AboutPage() {
                     alt="Sameer Chaturvedi"
                     width={1400}
                     height={1000}
+                    sizes="(min-width: 1024px) 437px, calc(100vw - 48px)"
                     className="w-full h-auto"
                     priority
                   />

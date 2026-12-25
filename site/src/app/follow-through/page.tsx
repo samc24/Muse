@@ -1,16 +1,16 @@
 import Image from "next/image";
 import { VideoClip } from "@/components/VideoClip";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Follow Through",
   description:
     "Grade a shooter's form against NBA pros. MediaPipe pose extraction, per-joint deviation, a 0-99 similarity score, and the three mechanics to fix first.",
-  openGraph: {
-    title: "Follow Through -- shot-form analysis for basketball",
-    description:
-      "A 0-99 similarity score and the three mechanics to fix first. Pose extracted frame-by-frame and aligned to an NBA reference.",
-  },
-};
+  path: "/follow-through",
+  shareTitle: "Follow Through -- shot-form analysis for basketball",
+  shareDescription:
+    "A 0-99 similarity score and the three mechanics to fix first. Pose extracted frame-by-frame and aligned to an NBA reference.",
+});
 
 export default function FollowThroughPage() {
   return (
